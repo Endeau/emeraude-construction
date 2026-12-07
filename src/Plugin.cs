@@ -1,5 +1,5 @@
 // Emeraude Construction — une touche remet la pièce à poser dans sa position par défaut : droite sur tous les
-// axes et accroche automatique.
+// axes et accroche automatique. Les lumières du marteau brûlent du charbon et s'éteignent avec Q, comme tous les feux (Lights.cs).
 //
 // En mode construction, Q et E font défiler les points d'accroche de la pièce (Player.m_manualSnapPoint,
 // -1 = automatique) et la molette la fait tourner (Player.m_placeRotation, en crans de 22,5°). Le jeu garde ces
@@ -20,9 +20,12 @@ namespace EmeraudeConstruction
     {
         public const string Guid = "emeraude.construction";
         public const string Name = "Emeraude Construction";
-        public const string Version = "1.0.0";
+        public const string Version = "1.1.0";
 
         internal static ConfigEntry<KeyboardShortcut> ResetKey;
+        internal static ConfigEntry<bool> LightsUseCoal;
+        internal static ConfigEntry<KeyboardShortcut> ToggleKey;
+        internal static ConfigEntry<string> LightExclude;
         internal static ManualLogSource Log;
 
         void Awake()
@@ -30,8 +33,14 @@ namespace EmeraudeConstruction
             Log = Logger;
             ResetKey = Config.Bind("Placement", "ResetKey", new KeyboardShortcut(KeyCode.Backspace),
                 "While placing a piece, puts it back in its default position: straight on every axis, automatic snapping.");
+            LightsUseCoal = Config.Bind("Lights", "UseCoal", true,
+                "Torches, sconces, braziers and lanterns built with the hammer burn coal.");
+            ToggleKey = Config.Bind("Lights", "ToggleKey", new KeyboardShortcut(KeyCode.Q),
+                "Looking at a fire built with the hammer (light, campfire, hearth...), turns it off or on. A fire that is off burns no fuel.");
+            LightExclude = Config.Bind("Lights", "Exclude", "fire_pit,fire_pit_iron,hearth,bonfire,piece_bathtub",
+                "Hammer pieces with fuel that are not lights (cooking and heating fires): they keep their own fuel (they can still be turned off). Prefab names, comma separated.");
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
-            Logger.LogInfo($"{Name} {Version} loaded (default position key: {ResetKey.Value})");
+            Logger.LogInfo($"{Name} {Version} loaded (default position key: {ResetKey.Value}, lights use coal: {LightsUseCoal.Value})");
         }
     }
 

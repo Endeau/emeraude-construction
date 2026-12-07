@@ -4,8 +4,8 @@ schemaVersion = "0.0.1"
 [package]
 namespace = "Emeraude"
 name = "EmeraudeConstruction"
-versionNumber = "1.0.0"
-description = "One key (Backspace by default) puts the piece you are placing back in its default position: straight on every axis, automatic snapping."
+versionNumber = "1.1.0"
+description = "One key (Backspace by default) puts the piece you are placing back in its default position: straight on every axis, automatic snapping. Hammer lights burn coal, and every hammer fire can be turned off with Q."
 websiteUrl = ""
 containsNsfwContent = false
 
@@ -30,4 +30,3 @@ repository = "https://thunderstore.io"
 communities = ["valheim"]
 
 [publish.categories]
-valheim = ["client-side", "building"]
